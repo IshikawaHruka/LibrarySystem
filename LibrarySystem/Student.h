@@ -1,21 +1,16 @@
 #pragma once
-#include<iostream>
-#include"Book.h"
-#include<vector>
-using namespace std;
+#include"Person.h"
 
-class Student
+class Student:public Person 
 {
 private:
-    string m_name;
-    string m_stuid;
-    string m_depatment;
-    vector<Book*> borrowbooks;
-    static const int m_MAX = 2;
+	static const int m_MAX = 3;//最大借阅书本数量
+	string m_stuid;//学生学号
 public:
-    //Student();
-    Student(string na, string id, string dep, int num);
-    void borrow(Book* bookname);
-    void Return(Book* bookname);
-    void showbooks();
+	Student(string name, string id, string department);
+	//void borrowbook(Book* bookname)override;
+	//void returnbook(Book* bookname)override;
+	string getid()override;
+	int getMAX()override;
+	void writetofile(ofstream& out)override;
 };

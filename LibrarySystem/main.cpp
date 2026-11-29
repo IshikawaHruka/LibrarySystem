@@ -7,7 +7,7 @@ int main() {
 	Book book1;
 	book1.showbook();
 	double fine = book1.getprice();
-	cout << "·£¿îÎª: " << fine << "Ôª" << endl;
+	cout << "ç½šæ¬¾ä¸º: " << fine << "å…ƒ" << endl;
 
 	return 0;
 }

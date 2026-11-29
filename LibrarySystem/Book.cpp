@@ -22,23 +22,23 @@ Book::Book(string na, string au, string isbn, string id, string pu, bool state, 
     m_price = pri;
 }
 
-void Book::showbook()
-{
-    cout << m_name << endl;
-    cout << m_author << endl;
-    cout << m_isbn << endl;
-    cout << m_id << endl;
-    cout << m_publisher << endl;
-    cout << m_state << endl;
-    cout << m_price << endl;
-}
+//void Book::showbook()
+//{
+//    cout << m_name << endl;
+//    cout << m_author << endl;
+//    cout << m_isbn << endl;
+//    cout << m_id << endl;
+//    cout << m_publisher << endl;
+//    cout << m_state << endl;
+//    cout << m_price << endl;
+//}
 
-void Book::setstae(bool newstate)
+void Book::setstate(bool newstate)
 {
     m_state = newstate;
 }
 
-bool Book::getsate()
+bool Book::getstate()
 {
     return m_state;
 }
@@ -51,6 +51,21 @@ void Book::setbookname(string name)
 void Book::setauthor(string author)
 {
     m_author = author;
+}
+
+void Book::setisbn(string isbn)
+{
+    m_isbn = isbn;
+}
+
+void Book::setpublisher(string publisher)
+{
+    m_publisher = publisher;
+}
+
+void Book::setprice(double price)
+{
+    m_price = price;
 }
 
 string Book::getauthor()

@@ -21,6 +21,24 @@
     <ClInclude Include="Student.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="Person.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Teacher.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Novel.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Textbook.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Magazine.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Others.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Book.cpp">
@@ -30,6 +48,24 @@
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="Library.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Person.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Teacher.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Novel.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Textbook.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Magazine.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Others.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>

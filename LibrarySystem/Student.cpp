@@ -1,4 +1,5 @@
 #include "Student.h"
+#include "Teacher.h"
 
 //Student::Student()
 //{
@@ -7,53 +8,57 @@
 //    m_depatment = "computerscience";
 //}
 
-Student::Student(string na, string id, string dep, int num)
+Student::Student(string name, string id, string department) :Person(name, id, department)
 {
-    m_name = na;
     m_stuid = id;
-    m_depatment = dep;
 }
 
-void Student::borrow(Book* bookname)
+//void Student::borrowbook(Book* bookname)
+//{
+//    if (bookname->getsate() == false) {
+//        cout << "è¿™æœ¬ä¹¦å·²è¢«å€Ÿé˜…ï¼Œè¯·æ¢ä¸€æœ¬ä¹¦å€Ÿé˜…ã€‚" << endl;
+//        return;
+//    }
+//    else {
+//        borrowbooks.push_back(bookname);
+//        cout << " æ‚¨å·²æˆåŠŸå€Ÿé˜…ã€Š" << bookname->getbookname() << "ã€‹ã€‚\n";
+//		bookname->setstae(false);
+//        return;
+//    }
+//}
+//
+//void Student::returnbook(Book* bookname)
+//{
+//    for (auto book = borrowbooks.begin(); book != borrowbooks.end(); book++) {
+//        if (*book == bookname) {
+//            bookname->setstae(true);
+//            borrowbooks.erase(book);
+//            cout << "ä¹¦æœ¬å½’è¿˜æˆåŠŸï¼" << endl;
+//            return;
+//        } 
+//    }
+//}
+
+
+
+string Student::getid()
 {
-    if (borrowbooks.size() == m_MAX) {
-        cout << "Äú½èµÄÊéÒÑ´ïÉÏÏÞ£¬ÇëÏÈ¹é»¹Êé±¾¡£" << endl;
-        return;
-    }
-    if (bookname->getsate() == false) {
-        cout << "Õâ±¾ÊéÒÑ±»½èÔÄ£¬Çë»»Ò»±¾Êé½èÔÄ¡£" << endl;
-        return;
-    }
-    else {
-        borrowbooks.push_back(bookname);
-        cout << " ÄúÒÑ³É¹¦½èÔÄ¡¶" << bookname->getbookname() << "¡·¡£\n";
-		bookname->setstae(false);
-        return;
-    }
+    return m_stuid;
 }
 
-void Student::Return(Book* bookname)
+
+int Student::getMAX()
 {
-    for (auto book = borrowbooks.begin(); book != borrowbooks.end(); book++) {
-        if (*book == bookname) {
-            bookname->setstae(true);
-            borrowbooks.erase(book);
-            cout << "Êé±¾¹é»¹³É¹¦£¡" << endl;
-            return;
-        }
-        cout << "Êé±¾¹é»¹Ê§°Ü£¡Äú²¢Ã»ÓÐ½èÔÄÕâ±¾Êé¡£" << endl;
-    }
+    return m_MAX;
 }
 
-void Student::showbooks()
+void Student::writetofile(ofstream& out)
 {
-    cout << m_name << "µ±Ç°½èÔÄ£º";
-    if (borrowbooks.empty()) {
-        cout << "ÎÞ" << endl;
-        return;
+    const vector<Book*>& borrowed = getborrowedbooks();
+    out << 'S' << ' ' << quoted(getname()) << ' ' << quoted(getid()) << ' '
+        << quoted(getdepartment()) << ' ' << borrowed.size();
+    for (Book* book : borrowed) {
+        out << ' ' << quoted(book->getid());
     }
-    for (auto books : borrowbooks) {
-        cout << books->getbookname() << " ";
-    }
-    cout << endl;
+    out << endl;
 }
