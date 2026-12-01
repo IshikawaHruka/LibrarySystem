@@ -13,30 +13,13 @@
 #include<map>//按图书编号恢复借阅关系，映射表
 using namespace std;
 
-//【修改】数据文件的位置改成“跟 exe 放在一起”，不再依赖当前工作目录。
-//        原来的写法是：const char* const DATA_FILE = "library_data.txt";
-//        （相对路径指向“当前工作目录”，在 VS 里按 F5 和在资源管理器里双击 exe，
-//          这个目录并不一样，常出现“明明存过数据、再启动却是空库”的情况）
-//        现在用 GetModuleFileNameA 取到 exe 自己的完整路径，把数据文件定位到它旁边，
-//        这样无论从哪里启动，读写的都是同一个 library_data.txt。
-static string ResolveDataFile()
-{
-    char exePath[MAX_PATH] = { 0 };
-    //取到本程序 exe 的完整路径，例如 ...\x64\Debug\LibrarySystem.exe
-    if (GetModuleFileNameA(NULL, exePath, MAX_PATH) > 0) {
-        string path(exePath);
-        size_t pos = path.find_last_of("\\/");//砍掉文件名，只保留所在目录
-        if (pos != string::npos) {
-            return path.substr(0, pos + 1) + "library_data.txt";
-        }
-    }
-    return "library_data.txt";//万一取不到 exe 路径，就退回原来的相对路径写法
-}
+//数据文件保存在程序当前工作目录
+const char* const DATA_FILE = "library_data.txt";
 
 //程序结束时，将图书、读者及借阅关系写入文件。
 bool SaveData(const vector<Book*>& library, const vector<Person*>& users)
 {
-    ofstream out(ResolveDataFile().c_str());//【修改】写到 exe 同目录的 library_data.txt
+    ofstream out(DATA_FILE);
     if (!out) {
         cout << "无法打开数据文件，保存失败!" << endl;
         return false;
@@ -58,7 +41,7 @@ bool SaveData(const vector<Book*>& library, const vector<Person*>& users)
 //程序启动时读取上一次保存的数据；文件不存在时以空系统启动。
 bool LoadData(vector<Book*>& library, vector<Person*>& users)
 {
-    ifstream in(ResolveDataFile().c_str());//【修改】从 exe 同目录的 library_data.txt 读
+    ifstream in(DATA_FILE);
     if (!in) {
         return false;
     }
