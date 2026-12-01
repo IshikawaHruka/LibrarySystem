@@ -21,4 +21,10 @@
 
 用 Visual Studio 打开 `LibrarySystem.sln` 直接编译运行。
 
-数据保存在程序工作目录下的 `library_data.txt`：程序启动时自动加载，退出（选择 0）时自动保存。
+数据保存在 **exe 同目录**下的 `library_data.txt`：程序启动时自动加载，退出（选择 0）时自动保存。
+
+`LibrarySystem/library_data.txt` 是一份演示数据（3 本书 + 3 位读者，其中两本已借出），
+编译时会自动复制到输出目录（`x64\Debug`），所以编译完直接启动就能看到数据。
+
+- 想恢复成这份演示数据：把 `LibrarySystem/library_data.txt` 重新复制到 `x64\Debug\` 覆盖同名文件；
+- 想从空库开始：把 `x64\Debug\library_data.txt` 删掉（或改名）再启动。
