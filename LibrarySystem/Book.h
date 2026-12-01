@@ -1,5 +1,5 @@
 #pragma once
-// 【适配新增】防止 Person.h 与各图书派生类重复包含本文件导致 Book 重定义。
+//防止 Person.h 与各图书派生类重复包含本文件导致 Book 重定义。
 #include<iostream>
 #include<string>
 #include<fstream>

@@ -147,6 +147,13 @@
     <ClCompile Include="Teacher.cpp" />
     <ClCompile Include="Textbook.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <!--【修改】把演示数据文件一起复制到输出目录（x64\Debug），
+        这样编译完直接启动程序就能读到里面的数据-->
+    <None Include="library_data.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

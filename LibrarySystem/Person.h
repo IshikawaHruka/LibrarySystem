@@ -27,7 +27,7 @@ public:
 	void showbooks();
 	bool ifborrowbooks(string bookname);
 	virtual string getid() = 0;//虚数函数，获取学号或工号
-	//【新增】返回身份名称（“学生”/“教师”），供“查看人员信息”功能显示身份
+	//返回身份名称（“学生”/“教师”），供“查看人员信息”功能显示身份
 	virtual string getrole() const = 0;
 	virtual int getMAX() = 0;
 	virtual ~Person() {};//虚析构函数，确保派生类对象被正常销毁

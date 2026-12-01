@@ -1,7 +1,7 @@
 #pragma once
 #include "Book.h"
 
-// 【适配修改】教材派生类保留所属学科信息。
+//教材派生类保留所属学科信息。
 class Textbook : public Book
 {
 private:

@@ -1,7 +1,7 @@
 #pragma once
 #include "Book.h"
 
-// 【适配修改】杂志派生类保留期刊时间信息。
+//杂志派生类保留期刊时间信息。
 class Magazine : public Book
 {
 private:

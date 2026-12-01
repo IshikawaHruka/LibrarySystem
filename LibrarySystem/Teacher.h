@@ -11,7 +11,7 @@ public:
 	//void borrowbook(Book* bookname)override;
 	//void returnbook(Book* bookname)override;
 	string getid()override;
-	//【新增】实现基类纯虚函数，返回“教师”
+	//实现基类纯虚函数，返回“教师”
 	string getrole() const override;
 	int getMAX()override;
 	void writetofile(ofstream& out) override;
