@@ -139,6 +139,8 @@ void Menu()
     cout << "**** 7、归还书本 ****" << endl;
     cout << "** 8、查看已借书本 **" << endl;
     cout << "**** 9、录入信息 ****" << endl;
+    cout << "*** 10、查看人员 ****" << endl;
+    cout << "*** 11、删除人员 ****" << endl;
     cout << "*** 0、退出图书馆 ***" << endl;
     cout << "*********************" << endl;
 }
@@ -565,6 +567,15 @@ void inputdata(vector<Person*>& users) {
     cout << "请输入您的学号/工号：" << endl;
     string id;
     cin >> id;
+    //【改进】学号/工号唯一：重复录入会让借阅、删除时分不清是哪个人，所以先查重
+    for (auto user : users) {
+        if (user->getid() == id) {
+            cout << "该学号/工号已存在，请勿重复录入。" << endl;
+            system("pause");
+            system("cls");
+            return;
+        }
+    }
     cout << "请输入您的院系：" << endl;
     string department;
     cin >> department;
@@ -583,6 +594,78 @@ void inputdata(vector<Person*>& users) {
     if (newUser != nullptr) {
         users.push_back(newUser);
         cout << "用户信息录入成功。" << endl;
+    }
+    system("pause");
+    system("cls");
+}
+
+//【新增功能一】查看已录入人员信息：按录入顺序列出全部读者（学生/教师）
+void showusers(const vector<Person*>& users)
+{
+    if (users.empty()) {
+        cout << "当前还没有录入任何人员信息，请先使用“9、录入信息”添加读者。" << endl;
+    }
+    else {
+        cout << "当前共有 " << users.size() << " 位已录入人员：" << endl;
+        cout << "---------------------------------------------------------------" << endl;
+        cout << "序号\t身份\t姓名\t学号/工号\t院系\t已借/上限" << endl;
+        for (size_t i = 0; i < users.size(); ++i) {
+            Person* user = users[i];
+            //getrole()、getid()、getMAX() 都是虚函数，运行时会自动调用学生或教师各自的版本
+            cout << i + 1 << '\t'
+                << user->getrole() << '\t'
+                << user->getname() << '\t'
+                << user->getid() << '\t'
+                << user->getdepartment() << '\t'
+                << user->getborrownum() << '/' << user->getMAX() << endl;
+        }
+        cout << "---------------------------------------------------------------" << endl;
+        cout << "提示：如需查看某位读者具体借了哪些书，请使用“8、查看已借书本”。" << endl;
+    }
+    system("pause");
+    system("cls");
+}
+
+//【新增功能二】删除已录入人员：仍有未归还图书的读者不允许删除，避免借阅记录错乱
+void deluser(vector<Person*>& users)
+{
+    if (users.empty()) {
+        cout << "当前还没有录入任何人员信息，无法删除。" << endl;
+    }
+    else {
+        cout << "请输入要删除的读者的学号/工号：" << endl;
+        string id;
+        cin >> id;
+        bool found = false;
+        //必须用迭代器遍历：erase 会让被删元素之后的迭代器失效，range-for 中无法安全删除
+        for (auto user = users.begin(); user != users.end(); ++user) {
+            if ((*user)->getid() == id) {
+                found = true;
+                //先检查借阅情况：还有书没还就不能删，否则书会永远处于“已借出”状态
+                if ((*user)->getborrownum() > 0) {
+                    cout << "该读者还有 " << (*user)->getborrownum()
+                        << " 本图书未归还，请先归还后再删除。" << endl;
+                    break;
+                }
+                //删除前二次确认，防止误操作
+                cout << "确认删除读者“" << (*user)->getname() << "”（学号/工号："
+                    << (*user)->getid() << "）吗？" << endl;
+                cout << "输入 1 确认删除，输入其它数字取消：" << endl;
+                int confirm = 0;
+                cin >> confirm;
+                if (confirm != 1) {
+                    cout << "已取消删除。" << endl;
+                    break;
+                }
+                delete* user;      //先释放堆上的对象，避免内存泄漏
+                users.erase(user); //再从容器中移除，避免留下悬空指针
+                cout << "人员删除成功。" << endl;
+                break;
+            }
+        }
+        if (!found) {
+            cout << "未找到该人员，请检查学号/工号是否正确。" << endl;
+        }
     }
     system("pause");
     system("cls");
@@ -635,6 +718,12 @@ int main()
             break;
         case 9:
             inputdata(users);
+            break;
+        case 10:
+            showusers(users);
+            break;
+        case 11:
+            deluser(users);
             break;
         default:
             cout << "无效的选择，请重新输入。" << endl;

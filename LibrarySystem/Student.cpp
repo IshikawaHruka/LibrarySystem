@@ -46,6 +46,12 @@ string Student::getid()
     return m_stuid;
 }
 
+//【新增】返回身份名称，供“查看人员信息”区分学生与教师
+string Student::getrole() const
+{
+    return "学生";
+}
+
 
 int Student::getMAX()
 {
